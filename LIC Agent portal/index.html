@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AgentPro – Professional LIC Agent Management Portal for managing clients, policies, premiums, commissions, renewals, claims, leads, and business reports." />
+  <title>AgentPro – LIC Agent Management Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E40AF'/%3E%3Cpath d='M32 12L16 19v13c0 10.5 6.8 20.3 16 23 9.2-2.7 16-12.5 16-23V19L32 12z' fill='%23FFFFFF'/%3E%3Cpath d='M29 36l-5-5 2.4-2.4L29 31.2l8.6-8.6L40 25 29 36z' fill='%231E40AF'/%3E%3C/svg%3E" />
+
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/dashboard.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="app-shell" id="appShell">
+    <!-- Mobile Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Left Collapsible Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo"><i class="fa-solid fa-shield-halved"></i></div>
+        <div class="brand-text">
+          <span class="brand-name">AgentPro</span>
+          <span class="brand-tagline">LIC Agent Portal</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Overview</div>
+        <button class="nav-item active" data-section="dashboard" id="nav-dashboard">
+          <i class="fa-solid fa-chart-pie"></i>
+          <span class="nav-label">Dashboard</span>
+        </button>
+
+        <div class="nav-section-label">Portfolio</div>
+        <button class="nav-item" data-section="clients" id="nav-clients">
+          <i class="fa-solid fa-users"></i>
+          <span class="nav-label">Clients</span>
+        </button>
+        <button class="nav-item" data-section="policies" id="nav-policies">
+          <i class="fa-solid fa-file-contract"></i>
+          <span class="nav-label">Policies</span>
+        </button>
+        <button class="nav-item" data-section="premiums" id="nav-premiums">
+          <i class="fa-solid fa-indian-rupee-sign"></i>
+          <span class="nav-label">Premium Tracking</span>
+          <span class="nav-badge hidden" id="badgePremiums">0</span>
+        </button>
+        <button class="nav-item" data-section="commission" id="nav-commission">
+          <i class="fa-solid fa-calculator"></i>
+          <span class="nav-label">Commission Calc</span>
+        </button>
+
+        <div class="nav-section-label">Operations</div>
+        <button class="nav-item" data-section="renewals" id="nav-renewals">
+          <i class="fa-solid fa-rotate"></i>
+          <span class="nav-label">Renewals</span>
+          <span class="nav-badge blue hidden" id="badgeRenewals">0</span>
+        </button>
+        <button class="nav-item" data-section="claims" id="nav-claims">
+          <i class="fa-solid fa-file-shield"></i>
+          <span class="nav-label">Claims</span>
+        </button>
+        <button class="nav-item" data-section="leads" id="nav-leads">
+          <i class="fa-solid fa-user-plus"></i>
+          <span class="nav-label">Leads</span>
+        </button>
+
+        <div class="nav-section-label">Insights</div>
+        <button class="nav-item" data-section="reports" id="nav-reports">
+          <i class="fa-solid fa-chart-line"></i>
+          <span class="nav-label">Performance Reports</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="nav-item" data-section="settings" id="nav-settings">
+          <i class="fa-solid fa-gear"></i>
+          <span class="nav-label">Settings</span>
+        </button>
+        <button class="nav-item logout-btn" id="sidebarLogoutBtn">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span class="nav-label">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Navigation Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="topbar-toggle" id="sidebarToggleBtn" aria-label="Toggle sidebar" title="Toggle sidebar">
+            <i class="fa-solid fa-bars"></i>
+          </button>
+
+          <div class="global-search">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="search" id="globalSearchInput" placeholder="Search clients, policies, claims, leads..." autocomplete="off" />
+            <div class="global-search-results" id="globalSearchResults"></div>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <button class="topbar-icon-btn" id="themeToggleBtn" aria-label="Toggle dark mode" title="Toggle dark/light mode">
+            <i class="fa-solid fa-moon" id="themeToggleIcon"></i>
+          </button>
+
+          <!-- Notification Dropdown -->
+          <div class="dropdown-wrap">
+            <button class="topbar-icon-btn" id="notifToggleBtn" aria-label="Notifications" title="Notifications">
+              <i class="fa-solid fa-bell"></i>
+              <span class="notif-dot hidden" id="notifCount">0</span>
+            </button>
+            <div class="dropdown-panel" id="notifDropdown">
+              <div class="dropdown-header">
+                <h4>Notifications</h4>
+                <button class="btn-ghost btn-sm text-primary" id="markAllReadBtn">Mark all read</button>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+            </div>
+          </div>
+
+          <!-- Profile Dropdown -->
+          <div class="dropdown-wrap">
+            <button class="profile-trigger" id="profileToggleBtn" aria-label="User profile menu">
+              <div class="profile-avatar" id="topbarProfileAvatar">AD</div>
+              <div class="profile-info">
+                <div class="profile-name" id="topbarProfileName">Arjun Deshmukh</div>
+                <div class="profile-role" id="topbarProfileRole">Agent</div>
+              </div>
+              <i class="fa-solid fa-chevron-down text-xs text-muted"></i>
+            </button>
+            <div class="dropdown-panel profile-panel" id="profileDropdown">
+              <div class="dropdown-header">
+                <div>
+                  <h4 class="text-sm">Demo Session</h4>
+                  <span class="text-xs text-muted">Local Storage only</span>
+                </div>
+              </div>
+              <button class="profile-menu-item" id="profileSettingsBtn">
+                <i class="fa-solid fa-gear"></i> Profile & Settings
+              </button>
+              <button class="profile-menu-item" id="profileReportsBtn">
+                <i class="fa-solid fa-chart-column"></i> Performance Reports
+              </button>
+              <a class="profile-menu-item" href="login.html">
+                <i class="fa-solid fa-right-to-bracket"></i> Switch Account
+              </a>
+              <button class="profile-menu-item danger" id="profileLogoutBtn">
+                <i class="fa-solid fa-right-from-bracket"></i> Logout
+              </button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Subtle Role Demo Context Bar -->
+      <div class="role-demo-bar no-print">
+        <span><i class="fa-solid fa-circle-info"></i> <span id="roleDemoText">Agent View: Manage assigned clients, policies, renewals, claims, and leads.</span></span>
+        <div class="flex items-center gap-2">
+          <label for="demoRoleSwitcher" class="text-xs font-semibold">Demo Role:</label>
+          <select id="demoRoleSwitcher" class="form-control" style="padding:3px 8px;width:auto;font-size:0.77rem;">
+            <option value="Agent">Agent</option>
+            <option value="Manager">Manager</option>
+            <option value="Admin">Admin</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Main Content Area -->
+      <main class="content-area">
+        <!-- ===================== DASHBOARD ===================== -->
+        <section id="section-dashboard" class="page-section active">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Dashboard Overview</h1>
+              <p class="page-subtitle">Real-time snapshot of your clients, active policies, collections, and renewals.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-secondary" id="dashQuickPaymentBtn">
+                <i class="fa-solid fa-plus"></i> Record Payment
+              </button>
+              <button class="btn btn-primary" id="dashQuickClientBtn">
+                <i class="fa-solid fa-user-plus"></i> Add Client
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="dashboardKpis"></div>
+
+          <div class="dashboard-charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title"><i class="fa-solid fa-chart-area text-primary"></i> Monthly Premium Collection</h3>
+                  <div class="card-subtitle">Collected premiums trend across 2026 (INR)</div>
+                </div>
+                <span class="badge badge-primary badge-no-dot">Dynamic</span>
+              </div>
+              <div class="card-body">
+                <div class="chart-container">
+                  <canvas id="dashMonthlyChart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title"><i class="fa-solid fa-chart-pie text-primary"></i> Policy Distribution</h3>
+                  <div class="card-subtitle">Breakdown by insurance plan type</div>
+                </div>
+              </div>
+              <div class="card-body">
+                <div class="chart-container">
+                  <canvas id="dashPolicyDistChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="dashboard-bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left text-primary"></i> Recent Transactions</h3>
+                  <div class="card-subtitle">Latest premium payment activity</div>
+                </div>
+                <button class="btn btn-ghost btn-sm text-primary" id="dashViewAllPaymentsBtn">View All</button>
+              </div>
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Policy</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="dashRecentTxBody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title"><i class="fa-solid fa-calendar-exclamation text-warning"></i> Upcoming Premium Due</h3>
+                  <div class="card-subtitle">Pending & overdue collections needing attention</div>
+                </div>
+              </div>
+              <div class="compact-list" id="dashUpcomingDueList"></div>
+            </div>
+          </div>
+
+          <div class="dashboard-bottom-grid">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title"><i class="fa-solid fa-users text-primary"></i> Recent Client Registrations</h3>
+                  <div class="card-subtitle">Newest onboarded policyholders</div>
+                </div>
+                <button class="btn btn-ghost btn-sm text-primary" id="dashViewAllClientsBtn">View All</button>
+              </div>
+              <div class="compact-list" id="dashRecentClientsList"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h3 class="card-title"><i class="fa-solid fa-trophy text-warning"></i> Agent Performance Summary</h3>
+                  <div class="card-subtitle">Key operational milestones vs. targets</div>
+                </div>
+              </div>
+              <div class="card-body" id="dashPerformanceSummary"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== CLIENTS ===================== -->
+        <section id="section-clients" class="page-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Client Management</h1>
+              <p class="page-subtitle">Add, inspect, update, and manage policyholders and their linked policy portfolios.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-secondary" id="exportClientsCsvBtn">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+              </button>
+              <button class="btn btn-primary" id="addClientBtn">
+                <i class="fa-solid fa-user-plus"></i> Add Client
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="clientSearchInput" class="form-control" placeholder="Search by name, ID, email, or phone..." />
+                  </div>
+                  <select id="clientFilterCategory" class="form-control filter-select">
+                    <option value="">All Categories</option>
+                    <option value="VIP">VIP</option>
+                    <option value="Active">Active</option>
+                    <option value="New">New</option>
+                    <option value="Follow-up">Follow-up</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="text-sm text-muted" id="clientCountLabel">0 clients</span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Client</th>
+                      <th>Contact</th>
+                      <th>Nominee</th>
+                      <th>Policies</th>
+                      <th>Category</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="clientsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== POLICIES ===================== -->
+        <section id="section-policies" class="page-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Policy Management</h1>
+              <p class="page-subtitle">Manage active, pending, matured, lapsed, and renewal-due insurance policies.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-secondary" id="exportPoliciesCsvBtn">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+              </button>
+              <button class="btn btn-primary" id="addPolicyBtn">
+                <i class="fa-solid fa-plus"></i> Create Policy
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="policySearchInput" class="form-control" placeholder="Search by policy ID, client, or plan..." />
+                  </div>
+                  <select id="policyFilterType" class="form-control filter-select">
+                    <option value="">All Plan Types</option>
+                  </select>
+                  <select id="policyFilterStatus" class="form-control filter-select">
+                    <option value="">All Statuses</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="text-sm text-muted" id="policyCountLabel">0 policies</span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Policy ID</th>
+                      <th>Client</th>
+                      <th>Plan Type</th>
+                      <th>Premium</th>
+                      <th>Sum Assured</th>
+                      <th>End Date</th>
+                      <th>Status</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="policiesTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== PREMIUM TRACKING ===================== -->
+        <section id="section-premiums" class="page-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Premium Tracking</h1>
+              <p class="page-subtitle">Record premium payments, track payment history, and resolve overdue dues.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-secondary" id="exportPremiumsCsvBtn">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+              </button>
+              <button class="btn btn-primary" id="addPaymentBtn">
+                <i class="fa-solid fa-plus"></i> Record Payment
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid-4" id="premiumSummaryKpis"></div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="premiumSearchInput" class="form-control" placeholder="Search by payment ID, policy, or client..." />
+                  </div>
+                  <select id="premiumFilterStatus" class="form-control filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="Paid">Paid</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Overdue">Overdue</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="text-sm text-muted" id="premiumCountLabel">0 records</span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Payment ID</th>
+                      <th>Policy / Client</th>
+                      <th>Amount</th>
+                      <th>Due Date</th>
+                      <th>Payment Date</th>
+                      <th>Method</th>
+                      <th>Status</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="premiumsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== COMMISSION CALCULATOR ===================== -->
+        <section id="section-commission" class="page-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Commission Calculator</h1>
+              <p class="page-subtitle">Estimate earnings and log commission history across policy years and renewals.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-secondary" id="exportCommissionCsvBtn">
+                <i class="fa-solid fa-file-csv"></i> Export History
+              </button>
+            </div>
+          </div>
+
+          <div class="notice-banner warning">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+            <div>
+              <strong>Configurable Sample Project Rates:</strong> The rates shown below (Year 1: 25%, Year 2: 15%, Year 3–5: 10%, Renewal: 5%) are illustrative sample figures for this demo application and are <strong>not verified current LIC commission rules</strong>. You can customize them in Settings.
+            </div>
+          </div>
+
+          <div class="commission-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-calculator text-primary"></i> Calculate Commission</h3>
+              </div>
+              <div class="card-body">
+                <form id="commissionCalcForm" class="flex-col gap-4">
+                  <div class="form-group">
+                    <label class="form-label" for="commPolicySelect">Select Policy</label>
+                    <select id="commPolicySelect" class="form-control" required></select>
+                  </div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="commPremiumInput">Eligible Premium Amount (₹)</label>
+                      <input type="number" id="commPremiumInput" class="form-control" min="1" step="1" required />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="commCategorySelect">Policy Year / Category</label>
+                      <select id="commCategorySelect" class="form-control">
+                        <option value="Year 1">Year 1</option>
+                        <option value="Year 2">Year 2</option>
+                        <option value="Year 3-5">Year 3–5</option>
+                        <option value="Renewal">Renewal</option>
+                      </select>
+                    </div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button type="submit" class="btn btn-primary" style="flex:1;">
+                      <i class="fa-solid fa-bolt"></i> Calculate Commission
+                    </button>
+                    <button type="button" class="btn btn-success" id="saveCommissionBtn">
+                      <i class="fa-solid fa-floppy-disk"></i> Save to History
+                    </button>
+                  </div>
+                </form>
+
+                <div class="rate-tier-grid" id="commissionRateTiers"></div>
+              </div>
+            </div>
+
+            <div class="commission-result-box">
+              <div>
+                <div class="commission-result-label">Estimated Commission Earned</div>
+                <div class="commission-result-amount" id="commResultAmount">₹0</div>
+                <div class="text-sm mt-2" style="color:#DBEAFE;" id="commResultSubtitle">Select a policy and click Calculate</div>
+              </div>
+              <div class="commission-breakdown">
+                <div class="commission-breakdown-row">
+                  <span>Selected Policy</span>
+                  <strong id="commBreakPolicy">—</strong>
+                </div>
+                <div class="commission-breakdown-row">
+                  <span>Eligible Premium</span>
+                  <strong id="commBreakPremium">₹0</strong>
+                </div>
+                <div class="commission-breakdown-row">
+                  <span>Category</span>
+                  <strong id="commBreakCategory">Year 1</strong>
+                </div>
+                <div class="commission-breakdown-row">
+                  <span>Sample Rate Applied</span>
+                  <strong id="commBreakRate">25%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><i class="fa-solid fa-clock-rotate-left text-primary"></i> Commission History</h3>
+                <div class="card-subtitle">Saved commission calculations from Local Storage</div>
+              </div>
+              <span class="font-bold text-primary" id="commHistoryTotal">Total: ₹0</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Policy</th>
+                    <th>Client</th>
+                    <th>Category</th>
+                    <th>Eligible Premium</th>
+                    <th>Rate</th>
+                    <th>Commission</th>
+                    <th>Date</th>
+                    <th class="text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="commissionHistoryBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== RENEWALS ===================== -->
+        <section id="section-renewals" class="page-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Renewal Management</h1>
+              <p class="page-subtitle">Monitor upcoming, overdue, and completed renewals with simulated reminders.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-secondary" id="exportRenewalsCsvBtn">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+              </button>
+              <button class="btn btn-primary" id="addRenewalBtn">
+                <i class="fa-solid fa-plus"></i> Schedule Renewal
+              </button>
+            </div>
+          </div>
+
+          <div class="kpi-grid-4" id="renewalSummaryKpis"></div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="renewalSearchInput" class="form-control" placeholder="Search by renewal ID, policy, or client..." />
+                  </div>
+                  <select id="renewalFilterStatus" class="form-control filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="Upcoming">Upcoming</option>
+                    <option value="Overdue">Overdue</option>
+                    <option value="Grace Period">Grace Period</option>
+                    <option value="Renewed">Renewed</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="text-sm text-muted" id="renewalCountLabel">0 renewals</span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Renewal ID</th>
+                      <th>Policy / Client</th>
+                      <th>Due Date</th>
+                      <th>Amount</th>
+                      <th>Last Reminder</th>
+                      <th>Status</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="renewalsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== CLAIMS ===================== -->
+        <section id="section-claims" class="page-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Claims Management</h1>
+              <p class="page-subtitle">Register, review, and track insurance claim settlements end-to-end.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-secondary" id="exportClaimsCsvBtn">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+              </button>
+              <button class="btn btn-primary" id="addClaimBtn">
+                <i class="fa-solid fa-plus"></i> Register Claim
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="claimSearchInput" class="form-control" placeholder="Search by claim ID, policy, or client..." />
+                  </div>
+                  <select id="claimFilterStatus" class="form-control filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="Submitted">Submitted</option>
+                    <option value="Under Review">Under Review</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Settled">Settled</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="text-sm text-muted" id="claimCountLabel">0 claims</span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Claim ID</th>
+                      <th>Policy / Client</th>
+                      <th>Claim Type</th>
+                      <th>Claim Date</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="claimsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== LEADS ===================== -->
+        <section id="section-leads" class="page-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Lead Management</h1>
+              <p class="page-subtitle">Capture prospects, track follow-ups, and convert leads into registered clients.</p>
+            </div>
+            <div class="page-header-actions">
+              <button class="btn btn-secondary" id="exportLeadsCsvBtn">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+              </button>
+              <button class="btn btn-primary" id="addLeadBtn">
+                <i class="fa-solid fa-user-plus"></i> Add Lead
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="toolbar">
+                <div class="toolbar-left">
+                  <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <input type="search" id="leadSearchInput" class="form-control" placeholder="Search by name, phone, interest, or source..." />
+                  </div>
+                  <select id="leadFilterStatus" class="form-control filter-select">
+                    <option value="">All Statuses</option>
+                    <option value="New">New</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Interested">Interested</option>
+                    <option value="Follow-up">Follow-up</option>
+                    <option value="Converted">Converted</option>
+                    <option value="Not Interested">Not Interested</option>
+                  </select>
+                </div>
+                <div class="toolbar-right">
+                  <span class="text-sm text-muted" id="leadCountLabel">0 leads</span>
+                </div>
+              </div>
+
+              <div class="table-responsive">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Prospect</th>
+                      <th>Interest</th>
+                      <th>Est. Budget</th>
+                      <th>Source</th>
+                      <th>Status</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="leadsTableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== PERFORMANCE REPORTS ===================== -->
+        <section id="section-reports" class="page-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Performance Reports</h1>
+              <p class="page-subtitle">Business analytics, acquisition trends, premium collections, and downloadable reports.</p>
+            </div>
+            <div class="page-header-actions no-print">
+              <button class="btn btn-secondary" id="reportsCsvBtn">
+                <i class="fa-solid fa-file-csv"></i> Export CSV
+              </button>
+              <button class="btn btn-secondary" id="reportsPdfBtn">
+                <i class="fa-solid fa-file-pdf"></i> Export PDF
+              </button>
+              <button class="btn btn-primary" id="reportsPrintBtn">
+                <i class="fa-solid fa-print"></i> Print Report
+              </button>
+            </div>
+          </div>
+
+          <div class="card mb-4 no-print">
+            <div class="card-body">
+              <div class="toolbar" style="margin-bottom:0;">
+                <div class="toolbar-left">
+                  <div class="flex items-center gap-2">
+                    <label class="text-sm font-semibold text-secondary" for="reportFromDate">From:</label>
+                    <input type="date" id="reportFromDate" class="form-control" style="width:auto;" />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <label class="text-sm font-semibold text-secondary" for="reportToDate">To:</label>
+                    <input type="date" id="reportToDate" class="form-control" style="width:auto;" />
+                  </div>
+                  <button class="btn btn-soft btn-sm" id="applyReportFilterBtn">Apply Filter</button>
+                  <button class="btn btn-ghost btn-sm" id="resetReportFilterBtn">Reset</button>
+                </div>
+                <span class="text-xs text-muted" id="reportRangeLabel">Showing all 2026 records</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-grid-4" id="reportsSummaryKpis"></div>
+
+          <div class="reports-charts-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-users text-primary"></i> Monthly Client Acquisition</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-container sm"><canvas id="repClientAcqChart"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-indian-rupee-sign text-success"></i> Premium Collection Report</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-container sm"><canvas id="repPremiumChart"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-sack-dollar text-primary"></i> Commission Earnings Breakdown</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-container sm"><canvas id="repCommissionChart"></canvas></div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-layer-group text-warning"></i> Policy Type Distribution</h3>
+              </div>
+              <div class="card-body">
+                <div class="chart-container sm"><canvas id="repPolicyDistChart"></canvas></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title"><i class="fa-solid fa-rotate text-primary"></i> Renewal & Collection Summary</h3>
+                <div class="card-subtitle">Status-wise overview of scheduled renewals</div>
+              </div>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Renewal ID</th>
+                    <th>Policy</th>
+                    <th>Client</th>
+                    <th>Due Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="reportRenewalsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===================== SETTINGS ===================== -->
+        <section id="section-settings" class="page-section">
+          <div class="page-header">
+            <div>
+              <h1 class="page-title">Settings</h1>
+              <p class="page-subtitle">Customize your agent profile, configurable commission rates, theme, and local data backup.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title"><i class="fa-solid fa-id-badge text-primary"></i> Agent Profile</h3>
+              </div>
+              <div class="card-body">
+                <form id="settingsProfileForm" class="flex-col gap-3">
+                  <div class="form-group">
+                    <label class="form-label" for="setAgentName">Agent Name</label>
+                    <input type="text" id="setAgentName" class="form-control" required />
+                  </div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="setAgentCode">Agent Code (Demo)</label>
+                      <input type="text" id="setAgentCode" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="setMonthlyTarget">Monthly Target (₹)</label>
+                      <input type="number" id="setMonthlyTarget" class="form-control" min="10000" step="5000" />
+                    </div>
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="setBranch">Branch Name</label>
+                    <input type="text" id="setBranch" class="form-control" />
+                  </div>
+                  <div class="form-grid">
+                    <div class="form-group">
+                      <label class="form-label" for="setEmail">Email</label>
+                      <input type="email" id="setEmail" class="form-control" />
+                    </div>
+                    <div class="form-group">
+                      <label class="form-label" for="setPhone">Phone</label>
+                      <input type="tel" id="setPhone" class="form-control" />
+                    </div>
+                  </div>
+                  <button type="submit" class="btn btn-primary mt-2">
+                    <i class="fa-solid fa-floppy-disk"></i> Save Profile
+                  </button>
+                </form>
+              </div>
+            </div>
+
+            <div class="flex-col gap-4">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><i class="fa-solid fa-percent text-primary"></i> Sample Commission Rates (%)</h3>
+                </div>
+                <div class="card-body">
+                  <p class="text-xs text-muted mb-3">Configurable sample project rates — not verified official LIC commission rules.</p>
+                  <form id="settingsRatesForm" class="flex-col gap-3">
+                    <div class="form-grid">
+                      <div class="form-group">
+                        <label class="form-label" for="setRateY1">Year 1 (%)</label>
+                        <input type="number" id="setRateY1" class="form-control" min="0" max="100" step="0.5" required />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="setRateY2">Year 2 (%)</label>
+                        <input type="number" id="setRateY2" class="form-control" min="0" max="100" step="0.5" required />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="setRateY35">Year 3–5 (%)</label>
+                        <input type="number" id="setRateY35" class="form-control" min="0" max="100" step="0.5" required />
+                      </div>
+                      <div class="form-group">
+                        <label class="form-label" for="setRateRenewal">Renewal (%)</label>
+                        <input type="number" id="setRateRenewal" class="form-control" min="0" max="100" step="0.5" required />
+                      </div>
+                    </div>
+                    <button type="submit" class="btn btn-secondary">Update Rates</button>
+                  </form>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title"><i class="fa-solid fa-sliders text-primary"></i> Preferences & Data</h3>
+                </div>
+                <div class="card-body">
+                  <div class="toggle-row">
+                    <div>
+                      <div class="font-semibold text-sm">Dark Mode</div>
+                      <div class="text-xs text-muted">Switch between light and dark themes</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="settingDarkMode" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="toggle-row">
+                    <div>
+                      <div class="font-semibold text-sm">Simulated Email Alerts</div>
+                      <div class="text-xs text-muted">Show confirmation when reminders are dispatched</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="settingEmailAlerts" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="toggle-row">
+                    <div>
+                      <div class="font-semibold text-sm">Renewal Reminders</div>
+                      <div class="text-xs text-muted">Highlight upcoming renewal notices</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="settingRenewalAlerts" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+                  <div class="toggle-row">
+                    <div>
+                      <div class="font-semibold text-sm">Premium Due Alerts</div>
+                      <div class="text-xs text-muted">Surface overdue payment badges in sidebar</div>
+                    </div>
+                    <label class="toggle-switch">
+                      <input type="checkbox" id="settingPremiumAlerts" />
+                      <span class="toggle-slider"></span>
+                    </label>
+                  </div>
+
+                  <div class="flex gap-2 mt-4" style="flex-wrap:wrap;">
+                    <button class="btn btn-secondary" id="exportBackupBtn">
+                      <i class="fa-solid fa-download"></i> Export JSON Backup
+                    </button>
+                    <button class="btn btn-danger" id="resetDemoDataBtn">
+                      <i class="fa-solid fa-rotate-left"></i> Reset Demo Data
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Generic App Modal -->
+  <div class="modal-backdrop" id="appModalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="appModal">
+      <div class="modal-header">
+        <h3 class="modal-title" id="appModalTitle">Modal Title</h3>
+        <button class="btn-icon" id="appModalClose" aria-label="Close modal">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="appModalBody"></div>
+      <div class="modal-footer hidden" id="appModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal -->
+  <div class="modal-backdrop" id="confirmModalBackdrop" role="alertdialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 class="modal-title" id="confirmTitle">Confirm Action</h3>
+        <button class="btn-icon" id="confirmCloseBtn" aria-label="Close dialog">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirmMessage" class="text-secondary" style="font-size:0.92rem;line-height:1.5;"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button class="btn btn-danger" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- External Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+  <!-- Core Scripts -->
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+
+  <!-- Feature Modules -->
+  <script src="js/dashboard.js"></script>
+  <script src="js/clients.js"></script>
+  <script src="js/policies.js"></script>
+  <script src="js/premiums.js"></script>
+  <script src="js/commission.js"></script>
+  <script src="js/renewals.js"></script>
+  <script src="js/claims.js"></script>
+  <script src="js/leads.js"></script>
+  <script src="js/reports.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      AgentProApp.init();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sign in to AgentPro – LIC Agent Management Portal demo." />
+  <title>Login – AgentPro LIC Agent Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E40AF'/%3E%3Cpath d='M32 12L16 19v13c0 10.5 6.8 20.3 16 23 9.2-2.7 16-12.5 16-23V19L32 12z' fill='%23FFFFFF'/%3E%3Cpath d='M29 36l-5-5 2.4-2.4L29 31.2l8.6-8.6L40 25 29 36z' fill='%231E40AF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-hero">
+      <div class="auth-brand">
+        <div class="auth-brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <span>AgentPro</span>
+      </div>
+
+      <div class="auth-hero-content">
+        <h1>Manage Your Entire Insurance Business in One Place</h1>
+        <p>Track clients, policies, premium collections, commissions, renewals, claims, and leads with real-time browser analytics.</p>
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-chart-line"></i>
+            <span>Dynamic KPI Dashboard & Chart.js Analytics</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-calculator"></i>
+            <span>Automated Sample Commission Calculator</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-bell"></i>
+            <span>Renewal & Overdue Premium Alert Center</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-database"></i>
+            <span>Persistent Browser Local Storage (Zero Backend)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        <i class="fa-solid fa-circle-info"></i> Frontend demonstration only. Simulated authentication does not provide real security.
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Welcome back</h2>
+          <p>Sign in to access the AgentPro portal demo</p>
+        </div>
+
+        <div class="notice-banner info" style="margin-bottom:18px;">
+          <i class="fa-solid fa-shield-halved"></i>
+          <div><strong>Demo Notice:</strong> Simulated client-side login only. Do not enter real passwords or financial credentials.</div>
+        </div>
+
+        <form id="loginForm" class="flex-col gap-4" novalidate>
+          <div class="form-group">
+            <label class="form-label">Select Demo Role</label>
+            <div class="role-selector" id="loginRoleSelector">
+              <button type="button" class="role-option active" data-role="Agent" data-email="agent@agentpro.demo">
+                <i class="fa-solid fa-user-tie"></i>
+                <span>Agent</span>
+              </button>
+              <button type="button" class="role-option" data-role="Manager" data-email="manager@agentpro.demo">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Manager</span>
+              </button>
+              <button type="button" class="role-option" data-role="Admin" data-email="admin@agentpro.demo">
+                <i class="fa-solid fa-user-shield"></i>
+                <span>Admin</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginEmail">Email Address</label>
+            <input type="email" id="loginEmail" class="form-control" value="agent@agentpro.demo" placeholder="you@agentpro.demo" required />
+            <span class="form-error hidden" id="loginEmailErr"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" class="form-control" value="password123" placeholder="Enter password" required />
+            <span class="form-error hidden" id="loginPasswordErr"></span>
+          </div>
+
+          <div class="form-error hidden" id="loginGeneralErr"></div>
+
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:11px;">
+            <i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal
+          </button>
+        </form>
+
+        <div class="demo-creds-box">
+          <strong>Quick Demo Credentials (password: <code>password123</code>):</strong><br />
+          Agent: <code>agent@agentpro.demo</code><br />
+          Manager: <code>manager@agentpro.demo</code><br />
+          Admin: <code>admin@agentpro.demo</code>
+        </div>
+
+        <p class="text-center text-sm text-muted mt-4">
+          New to AgentPro? <a href="register.html" class="font-semibold">Create a demo account</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    (function () {
+      const state = AgentProStorage.getState();
+      if (state.settings.theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+
+      let selectedRole = 'Agent';
+      const emailInput = document.getElementById('loginEmail');
+      const passInput = document.getElementById('loginPassword');
+
+      document.querySelectorAll('#loginRoleSelector .role-option').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('#loginRoleSelector .role-option').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedRole = btn.dataset.role;
+          emailInput.value = btn.dataset.email;
+          passInput.value = 'password123';
+        });
+      });
+
+      document.getElementById('loginForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const emailErr = document.getElementById('loginEmailErr');
+        const passErr = document.getElementById('loginPasswordErr');
+        const genErr = document.getElementById('loginGeneralErr');
+        [emailErr, passErr, genErr].forEach((el) => el.classList.add('hidden'));
+
+        const email = emailInput.value.trim().toLowerCase();
+        const pass = passInput.value;
+
+        let valid = true;
+        if (!email || !email.includes('@')) {
+          emailErr.textContent = 'Please enter a valid email address.';
+          emailErr.classList.remove('hidden');
+          valid = false;
+        }
+        if (!pass || pass.length < 4) {
+          passErr.textContent = 'Password must be at least 4 characters.';
+          passErr.classList.remove('hidden');
+          valid = false;
+        }
+        if (!valid) return;
+
+        const currentState = AgentProStorage.getState();
+        let matched = currentState.users.find(
+          (u) => u.email.toLowerCase() === email && u.password === pass
+        );
+
+        if (!matched) {
+          genErr.textContent = 'Invalid demo credentials. Use one of the listed emails with password "password123", or register a new demo account.';
+          genErr.classList.remove('hidden');
+          return;
+        }
+
+        AgentProStorage.setSession({ ...matched, role: selectedRole || matched.role });
+        window.location.href = 'index.html';
+      });
+    })();
+  </script>
+</body>
+</html>

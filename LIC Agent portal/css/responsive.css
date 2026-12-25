@@ -1,0 +1,172 @@
+/* ==========================================================================
+   AgentPro – LIC Agent Management Portal
+   responsive.css: Responsive breakpoints for desktop, tablet, and mobile
+   ========================================================================== */
+
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpi-grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-charts-grid,
+  .dashboard-bottom-grid,
+  .reports-charts-grid,
+  .commission-grid,
+  .settings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .sidebar {
+    transform: translateX(-100%);
+    width: var(--sidebar-width) !important;
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar {
+    transform: translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-shell.mobile-sidebar-open .sidebar-overlay {
+    display: block;
+  }
+
+  /* Restore labels on mobile drawer even if desktop was collapsed */
+  .app-shell.sidebar-collapsed .brand-text,
+  .app-shell.sidebar-collapsed .nav-label,
+  .app-shell.sidebar-collapsed .nav-section-label,
+  .app-shell.sidebar-collapsed .nav-badge {
+    display: initial;
+  }
+
+  .app-shell.sidebar-collapsed .brand-text {
+    display: flex;
+  }
+
+  .app-shell.sidebar-collapsed .sidebar-brand {
+    justify-content: flex-start;
+    padding: 0 20px;
+  }
+
+  .app-shell.sidebar-collapsed .nav-item {
+    justify-content: flex-start;
+    padding: 10px 12px;
+  }
+
+  .main-wrapper,
+  .app-shell.sidebar-collapsed .main-wrapper {
+    margin-left: 0;
+  }
+
+  .auth-page {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-hero {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    padding: 0 14px;
+    gap: 10px;
+  }
+
+  .global-search {
+    max-width: 190px;
+  }
+
+  .profile-info {
+    display: none;
+  }
+
+  .profile-trigger {
+    padding: 4px;
+  }
+
+  .content-area {
+    padding: 16px;
+  }
+
+  .kpi-grid,
+  .kpi-grid-4 {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .form-grid,
+  .form-grid-3,
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .rate-tier-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .toolbar-left,
+  .toolbar-right {
+    width: 100%;
+  }
+
+  .search-input-wrap,
+  .filter-select {
+    max-width: 100%;
+    width: 100%;
+  }
+
+  .page-title {
+    font-size: 1.25rem;
+  }
+
+  .dropdown-panel {
+    position: fixed;
+    top: 64px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .role-demo-bar {
+    padding: 6px 14px;
+  }
+
+  .auth-card {
+    padding: 26px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .global-search {
+    display: none;
+  }
+
+  .kpi-value {
+    font-size: 1.4rem;
+  }
+
+  .commission-result-amount {
+    font-size: 1.85rem;
+  }
+
+  .modal {
+    border-radius: var(--radius-md);
+  }
+
+  .modal-body,
+  .modal-header,
+  .modal-footer {
+    padding: 14px 16px;
+  }
+}

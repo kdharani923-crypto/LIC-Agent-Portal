@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Register a simulated demo account for AgentPro – LIC Agent Management Portal." />
+  <title>Register – AgentPro LIC Agent Portal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E40AF'/%3E%3Cpath d='M32 12L16 19v13c0 10.5 6.8 20.3 16 23 9.2-2.7 16-12.5 16-23V19L32 12z' fill='%23FFFFFF'/%3E%3Cpath d='M29 36l-5-5 2.4-2.4L29 31.2l8.6-8.6L40 25 29 36z' fill='%231E40AF'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="auth-page">
+    <div class="auth-hero">
+      <div class="auth-brand">
+        <div class="auth-brand-icon"><i class="fa-solid fa-shield-halved"></i></div>
+        <span>AgentPro</span>
+      </div>
+
+      <div class="auth-hero-content">
+        <h1>Launch Your Modern Agent Workspace</h1>
+        <p>Create a simulated account to explore role-based navigation for Agents, Managers, and Administrators.</p>
+        <div class="auth-feature-list">
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Full Client & Policy Portfolio CRUD</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-file-shield"></i>
+            <span>Claims, Leads & Renewal Tracking</span>
+          </div>
+          <div class="auth-feature-item">
+            <i class="fa-solid fa-file-pdf"></i>
+            <span>Printable, CSV & PDF Business Reports</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-hero-footer">
+        <i class="fa-solid fa-circle-info"></i> Frontend demonstration only. All account records stay inside your browser's Local Storage.
+      </div>
+    </div>
+
+    <div class="auth-form-side">
+      <div class="auth-card">
+        <div class="auth-card-header">
+          <h2>Create demo account</h2>
+          <p>Register locally to test AgentPro</p>
+        </div>
+
+        <form id="registerForm" class="flex-col gap-3" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="regName">Full Name</label>
+            <input type="text" id="regName" class="form-control" placeholder="e.g., Priya Nair" required />
+            <span class="form-error hidden" id="regNameErr"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regEmail">Email Address</label>
+            <input type="email" id="regEmail" class="form-control" placeholder="priya@example.com" required />
+            <span class="form-error hidden" id="regEmailErr"></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="regRole">Simulated Role</label>
+            <select id="regRole" class="form-control">
+              <option value="Agent">Agent</option>
+              <option value="Manager">Manager</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="regPassword">Password</label>
+              <input type="password" id="regPassword" class="form-control" placeholder="Min. 6 chars" required />
+              <span class="form-error hidden" id="regPassErr"></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="regConfirm">Confirm Password</label>
+              <input type="password" id="regConfirm" class="form-control" placeholder="Repeat password" required />
+              <span class="form-error hidden" id="regConfirmErr"></span>
+            </div>
+          </div>
+
+          <div class="form-error hidden" id="regGeneralErr"></div>
+
+          <button type="submit" class="btn btn-primary mt-2" style="width:100%;padding:11px;">
+            <i class="fa-solid fa-user-plus"></i> Create Account & Enter Portal
+          </button>
+        </form>
+
+        <p class="text-center text-sm text-muted mt-4">
+          Already have a demo account? <a href="login.html" class="font-semibold">Sign in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script>
+    (function () {
+      const state = AgentProStorage.getState();
+      if (state.settings.theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+
+      document.getElementById('registerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const errIds = ['regNameErr', 'regEmailErr', 'regPassErr', 'regConfirmErr', 'regGeneralErr'];
+        errIds.forEach((id) => document.getElementById(id).classList.add('hidden'));
+
+        const name = document.getElementById('regName').value.trim();
+        const email = document.getElementById('regEmail').value.trim().toLowerCase();
+        const role = document.getElementById('regRole').value;
+        const pass = document.getElementById('regPassword').value;
+        const confirm = document.getElementById('regConfirm').value;
+
+        let valid = true;
+        if (name.length < 2) {
+          const el = document.getElementById('regNameErr');
+          el.textContent = 'Enter your full name.';
+          el.classList.remove('hidden');
+          valid = false;
+        }
+        if (!email || !email.includes('@')) {
+          const el = document.getElementById('regEmailErr');
+          el.textContent = 'Enter a valid email address.';
+          el.classList.remove('hidden');
+          valid = false;
+        }
+        if (pass.length < 6) {
+          const el = document.getElementById('regPassErr');
+          el.textContent = 'Minimum 6 characters.';
+          el.classList.remove('hidden');
+          valid = false;
+        }
+        if (pass !== confirm) {
+          const el = document.getElementById('regConfirmErr');
+          el.textContent = 'Passwords do not match.';
+          el.classList.remove('hidden');
+          valid = false;
+        }
+        if (!valid) return;
+
+        const currentState = AgentProStorage.getState();
+        if (currentState.users.some((u) => u.email.toLowerCase() === email)) {
+          const el = document.getElementById('regGeneralErr');
+          el.textContent = 'An account with this email already exists.';
+          el.classList.remove('hidden');
+          return;
+        }
+
+        const newUser = {
+          id: AgentProStorage.generateId('USR', currentState.users),
+          name,
+          email,
+          password: pass,
+          role,
+          code: 'LIC-DEMO-' + Math.floor(1000 + Math.random() * 9000)
+        };
+        currentState.users.push(newUser);
+        AgentProStorage.save();
+        AgentProStorage.setSession(newUser);
+        window.location.href = 'index.html';
+      });
+    })();
+  </script>
+</body>
+</html>
